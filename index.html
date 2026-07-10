@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CargoTracker — Privacy Policy</title>
+<meta name="description" content="Privacy policy for the CargoTracker fleet, trip &amp; driver management app." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 34 34%22><text y=%2226%22 font-size=%2226%22>🚛</text></svg>" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-top">
+      <div class="masthead-mark">
+        <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="1.4" class="rule-strong-stroke"/>
+          <path d="M6 22V12h11v10" class="steel-stroke" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+          <path d="M17 15h5l4 4v3h-9" class="accent-stroke" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+          <circle cx="11" cy="24" r="1.8" class="ink-fill"/>
+          <circle cx="22" cy="24" r="1.8" class="ink-fill"/>
+        </svg>
+        <span>CargoTracker</span>
+      </div>
+      <div class="masthead-actions">
+        <span class="doc-tag label-face">Privacy Policy</span>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <span class="theme-toggle-dot" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <h1 class="title">How CargoTracker handles fleet, trip &amp; driver data</h1>
+    <div class="masthead-meta">
+      <span>Effective <strong>July 10, 2026</strong></span>
+      <span>Version <strong>1.0</strong></span>
+      <span>Applies to <strong>Android &amp; iOS</strong></span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Table of contents">
+    <span class="toc-label">On this page</span>
+    <ol>
+      <li><a href="#scope">Who this covers</a></li>
+      <li><a href="#collect">Data we collect</a></li>
+      <li><a href="#location">Location data</a></li>
+      <li><a href="#use">How we use data</a></li>
+      <li><a href="#share">Who we share it with</a></li>
+      <li><a href="#retention">Retention &amp; deletion</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#rights">Your rights</a></li>
+      <li><a href="#children">Children</a></li>
+      <li><a href="#changes">Policy changes</a></li>
+      <li><a href="#contact">Contact us</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <p class="lede">CargoTracker is a fleet operations app used by transport companies to schedule trips, dispatch drivers, and track vehicle fuel and maintenance. This policy explains exactly what the app collects, why, and how it's protected — in plain terms, not legal filler.</p>
+
+    <section class="doc-section" id="scope">
+      <h2><span class="num">01</span> Who this covers</h2>
+      <p>CargoTracker is an internal operations tool licensed to fleet-operating businesses. It is not a consumer app available for open public sign-up — access is provisioned by a company's own Admin. Three roles use the app, and each sees a different slice of data:</p>
+      <div class="role-grid">
+        <div class="role-card">
+          <span class="role-name">Admin</span>
+          <p>Runs the fleet account. Adds drivers, vehicles, plants, and trips; the only role with access to unmasked driver ID documents.</p>
+        </div>
+        <div class="role-card">
+          <span class="role-name">Manager</span>
+          <p>Creates and monitors trips, views fuel and distance analytics per truck and driver.</p>
+        </div>
+        <div class="role-card">
+          <span class="role-name">Driver</span>
+          <p>Starts and ends assigned trips, logs fuel, and shares live location only while a trip is active.</p>
+        </div>
+      </div>
+      <p>This policy is written for whoever encounters the app or its data: drivers whose information an Admin enters, and Admins/Managers using it directly.</p>
+    </section>
+
+    <section class="doc-section" id="collect">
+      <h2><span class="num">02</span> Data we collect</h2>
+      <p>Most data in CargoTracker is entered by an Admin or Manager on behalf of the organization (driver onboarding, trip creation), not typed in by a public end user. A smaller set — location while on a trip, fuel entries, crash diagnostics — comes from the device itself.</p>
+
+      <h3>Account &amp; identity</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Data</th><th>Collected from</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Name, email, phone</td><td>Admin, at account creation</td><td>Sign-in, role assignment, in-app contact</td></tr>
+            <tr><td>Role (Admin / Manager / Driver)</td><td>Set by Admin</td><td>Controls what you can see and do</td></tr>
+            <tr><td>Password / auth credentials</td><td>You, via Supabase Auth</td><td>Secure sign-in; never stored in plain text</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Driver profile <span class="sensitive-badge">Sensitive</span></h3>
+      <div class="callout"><strong>Government ID numbers.</strong> Aadhaar and PAN numbers are collected only because Indian fleet operators are required to verify driver identity for compliance and insurance purposes. They are masked in the app UI (last 4 digits only) and restricted to Admin-only access at the database level — Managers and Drivers never see them unmasked.</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Data</th><th>Collected from</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Age, address, phone</td><td>Admin, on driver onboarding</td><td>Employment record, eligibility checks</td></tr>
+            <tr><td>Aadhaar number <span class="sensitive-badge">Sensitive</span></td><td>Admin, on driver onboarding</td><td>Identity verification, compliance</td></tr>
+            <tr><td>PAN number <span class="sensitive-badge">Sensitive</span></td><td>Admin, on driver onboarding</td><td>Financial / tax identity verification</td></tr>
+            <tr><td>Driving license number &amp; expiry</td><td>Admin, on driver onboarding</td><td>Legal eligibility to drive; expiry alerts</td></tr>
+            <tr><td>Driver photo</td><td>Admin, uploaded to secure storage</td><td>Identification within the app</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Trip, vehicle &amp; fuel data</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Data</th><th>Collected from</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Trip details (route, cargo, quantity, timestamps)</td><td>Admin / Manager, on trip creation</td><td>Dispatch and operations tracking</td></tr>
+            <tr><td>Odometer readings, distance travelled</td><td>Driver, at trip start/end</td><td>Distance &amp; fuel-efficiency reporting</td></tr>
+            <tr><td>Fuel logs, fuel receipts</td><td>Driver or Admin</td><td>Fuel consumption reconciliation</td></tr>
+            <tr><td>Vehicle registration, insurance/permit/PUC expiry</td><td>Admin, on vehicle onboarding</td><td>Fleet compliance tracking</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Device &amp; diagnostic data</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Data</th><th>Collected from</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Crash reports, performance traces</td><td>Automatically, via Sentry</td><td>Diagnose and fix app crashes/slowness</td></tr>
+            <tr><td>Push notification token</td><td>Automatically, via Expo</td><td>Deliver trip-assignment and expiry alerts</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc-section" id="location">
+      <h2><span class="num">03</span> Location data</h2>
+      <p><strong>CargoTracker only accesses precise location while the app is open and in the foreground, and only for Drivers with an active trip.</strong> There is no background location tracking, no route history, and no breadcrumb trail persisted after a trip ends — each driver's location is a single "latest position" row, overwritten on every update, visible live to Admins and Managers on the fleet map.</p>
+      <ul>
+        <li>Location sharing starts when a Driver taps "Start Trip" and stops when the trip is ended or the app is closed.</li>
+        <li>Admins, Managers, and non-driving roles never have their location collected.</li>
+        <li>You can revoke location permission at any time in your device settings; doing so disables the live-map feature for that driver but does not affect other app functions.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section" id="use">
+      <h2><span class="num">04</span> How we use data</h2>
+      <ul>
+        <li><strong>Operate the service</strong> — authenticate users, dispatch trips, compute distance and fuel-efficiency reports per truck and driver.</li>
+        <li><strong>Compliance alerts</strong> — flag driver licenses and vehicle insurance/permit/PUC nearing expiry.</li>
+        <li><strong>Notifications</strong> — push alerts for trip assignment, status changes, and document expiry.</li>
+        <li><strong>Reliability</strong> — crash and performance monitoring so issues can be found and fixed.</li>
+        <li><strong>Accountability</strong> — an audit log records who changed what on trips, roles, and driver records, for dispute resolution.</li>
+      </ul>
+      <p>We do not use driver or trip data for advertising, and we do not sell personal data to third parties.</p>
+    </section>
+
+    <section class="doc-section" id="share">
+      <h2><span class="num">05</span> Who we share it with</h2>
+      <p>Data is shared only with the infrastructure providers CargoTracker runs on, each acting as a data processor under contract — never sold, and never shared for advertising.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Provider</th><th>Role</th><th>Data involved</th></tr></thead>
+          <tbody>
+            <tr><td>Supabase</td><td>Database, authentication, file storage, realtime sync</td><td>All app data — protected by row-level security policies per role</td></tr>
+            <tr><td>Sentry</td><td>Crash &amp; performance monitoring</td><td>Device diagnostics, stack traces — not driver PII</td></tr>
+            <tr><td>Expo</td><td>Push notification delivery</td><td>Push token and notification content only</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Within your own organization's account, data visibility is governed by role: Drivers see only their own trips; Managers and Admins see fleet-wide data; unmasked Aadhaar/PAN numbers are visible to Admins only.</p>
+    </section>
+
+    <section class="doc-section" id="retention">
+      <h2><span class="num">06</span> Retention &amp; deletion</h2>
+      <ul>
+        <li>Trip records are retained online for <strong>24 months</strong>, then archived.</li>
+        <li>Driver and vehicle profile data is retained for as long as the organization's account is active.</li>
+        <li>Live location data is not retained — only the most recent position is stored, and it is overwritten continuously.</li>
+        <li>When an Admin deletes a driver, vehicle, or account, associated personal data is removed from active systems, other than what audit-log or legal record-keeping obligations require us to retain.</li>
+        <li>To request deletion of your data, contact us using the details in <a href="#contact">Section 11</a>.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section" id="security">
+      <h2><span class="num">07</span> Security</h2>
+      <ul>
+        <li>All data in transit is encrypted (TLS); data at rest is encrypted by our infrastructure provider.</li>
+        <li><strong>Row Level Security</strong> is enforced in the database itself — access rules are not just a UI convenience, they're checked on every query, server-side.</li>
+        <li>Aadhaar and PAN numbers are masked in the interface and access-restricted to the Admin role only.</li>
+        <li>Driver and document photos are stored in private buckets, never publicly listable, and readable only by the owning driver and their organization's Admin/Manager.</li>
+        <li>No privileged operation (such as creating a new driver's account) ever runs with a client-held master key — those actions execute in a server-side function that independently verifies the caller is an Admin.</li>
+        <li>Every trip edit, status change, and role change is written to an audit log with the actor, timestamp, and before/after values.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section" id="rights">
+      <h2><span class="num">08</span> Your rights</h2>
+      <p>Depending on your role and location, you may have the right to access, correct, export, or delete personal data held about you. Because most driver data is entered by an organization's Admin, requests are typically routed through your Admin first; if that's not possible, contact us directly and we will coordinate with the relevant organization.</p>
+      <ul>
+        <li><strong>Access &amp; correction</strong> — ask your Admin to update inaccurate profile, license, or vehicle information.</li>
+        <li><strong>Location control</strong> — revoke location permission in device settings at any time.</li>
+        <li><strong>Notifications</strong> — disable push notifications in device settings.</li>
+        <li><strong>Deletion</strong> — request removal of your account and associated personal data via <a href="#contact">Section 11</a>.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section" id="children">
+      <h2><span class="num">09</span> Children's privacy</h2>
+      <p>CargoTracker is a workplace tool for licensed drivers and fleet staff. Driver profiles require a minimum age of 18. The app is not directed at children, and we do not knowingly collect data from anyone under 18.</p>
+    </section>
+
+    <section class="doc-section" id="changes">
+      <h2><span class="num">10</span> Changes to this policy</h2>
+      <p>If this policy changes materially, we'll update the effective date at the top of this page and, where required, notify Admins in-app before the change takes effect. We encourage checking back periodically.</p>
+    </section>
+
+    <section class="doc-section" id="contact">
+      <h2><span class="num">11</span> Contact us</h2>
+      <p>Questions about this policy, or requests to access or delete your data, can be sent to:</p>
+      <div class="contact-block">
+        <p class="label-face contact-label">Privacy contact</p>
+        <p class="contact-email"><a href="mailto:hsangwan2002@gmail.com">hsangwan2002@gmail.com</a></p>
+        <p>We aim to respond to privacy and data-deletion requests within 30 days.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="doc-footer">
+  CargoTracker Privacy Policy · Version 1.0 · Effective July 10, 2026
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
